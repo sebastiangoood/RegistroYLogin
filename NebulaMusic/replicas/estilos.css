@@ -1,0 +1,169 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4fbff;
+    color: #222;
+}
+
+h1 {
+    text-align: center;
+    margin: 25px;
+    color: #005f73;
+}
+
+/* Punto 2 */
+.layout {
+    width: 100vw;
+    min-height: 100vh;
+    padding: 15px;
+    background-color: #caf0f8;
+    display: grid;
+    gap: 15px;
+    grid-template-columns: 1fr 2fr 2fr;
+    grid-template-rows: 90px 90px 1fr 1fr 90px;
+}
+
+.layout div {
+    color: white;
+    font-size: 35px;
+    display: grid;
+    place-items: center;
+}
+
+.header {
+    background-color: #0a9396;
+    grid-column: 1 / 4;
+}
+
+.navigation {
+    background-color: #2ecc71;
+    grid-column: 1 / 4;
+}
+
+.aside {
+    background-color: #6bd36b;
+    grid-column: 1 / 2;
+    grid-row: 3 / 5;
+}
+
+.content {
+    background-color: #0096c7;
+    grid-column: 2 / 4;
+}
+
+.section {
+    background-color: #006494;
+    grid-column: 2 / 4;
+}
+
+.footer {
+    background-color: #0a9396;
+    grid-column: 1 / 4;
+}
+
+/* Punto 3 */
+.explore {
+    padding: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.barra {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+}
+
+.logo {
+    background-color: #e63946;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+input {
+    padding: 10px;
+    border: none;
+    background-color: #eef5f6;
+    border-radius: 5px;
+}
+
+nav a,
+.categorias a {
+    text-decoration: none;
+    color: #555;
+    margin: 0 8px;
+}
+
+h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.categorias {
+    margin-bottom: 25px;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 150px;
+    gap: 15px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.alto {
+    grid-row: span 2;
+}
+
+.ancho {
+    grid-column: span 2;
+}
+
+.grande {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .header,
+    .navigation,
+    .aside,
+    .content,
+    .section,
+    .footer {
+        grid-column: 1 / 2;
+        grid-row: auto;
+        min-height: 100px;
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .barra {
+        grid-template-columns: 1fr;
+    }
+}
